@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ẹt Ẹc Ẹt Ẹc — Đặc sản Việt Nam tại Nhật Bản</title>
+    <meta name="description"
+        content="Shop đặc sản Việt Nam tại Nhật Bản. Mắm, ô mai, bánh tráng, khô bò, snack Việt Nam. Giao hàng tận nơi trong Nhật Bản.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E54B15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='21' r='1'></circle><circle cx='20' cy='21' r='1'></circle><path d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73'></path></svg>">
+</head>
+
+<body>
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header class="header">
+        <div class="header-top">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73"></path>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Ẹt Ẹc Ẹt Ẹc</h1>
+                    <p>Đặc sản Việt tại Nhật</p>
+                </div>
+            </a>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Tìm kiếm sản phẩm... (VD: bánh tráng, bò, ô mai)">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <button id="wishlistToggle" class="wishlist-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="btn-icon">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73"></path>
+                </svg>
+                <span>Đơn hàng</span>
+                <span id="wishlistCount" class="wishlist-count hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════ PURPOSE TABS ═══════ -->
+    <nav class="purpose-bar">
+        <div class="purpose-bar-inner">
+            <span class="purpose-bar-label">Mua cho:</span>
+            <button class="purpose-pill active" data-purpose="all">
+                <span>✨</span> Tất cả
+            </button>
+            <!-- Purpose pills rendered by JS -->
+        </div>
+    </nav>
+
+    <!-- ═══════ FLAVOR TABS ═══════ -->
+    <nav class="flavor-bar">
+        <div class="flavor-bar-inner">
+            <span class="flavor-bar-label">Gu của bạn:</span>
+            <button class="flavor-pill active" data-flavor="all">
+                <span>🌈</span> Tất cả
+            </button>
+            <!-- Flavor pills rendered by JS -->
+        </div>
+    </nav>
+
+    <!-- ═══════ MAIN CONTENT ═══════ -->
+    <main class="main-container">
+
+        <!-- MOBILE FILTER TOGGLE -->
+        <button id="mobileFilterToggle" class="mobile-filter-toggle">
+            Danh mục & Sắp xếp
+        </button>
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div id="mobileSidebarOverlay" class="mobile-sidebar-overlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <!-- Categories -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Danh mục sản phẩm</h3>
+                <ul id="categoryList" class="category-list">
+                    <li class="category-item active" data-category="all">
+                        <span class="category-icon">📦</span>
+                        <span class="category-name">Tất cả</span>
+                        <span id="countAll" class="category-count">0</span>
+                    </li>
+                    <!-- Category items rendered by JS -->
+                </ul>
+            </div>
+
+            <!-- Sort -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Sắp xếp</h3>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">Mặc định</option>
+                    <option value="new">⭐ Sản phẩm mới</option>
+                    <option value="price-asc">Giá: Thấp → Cao</option>
+                    <option value="price-desc">Giá: Cao → Thấp</option>
+                    <option value="name-asc">Tên: A → Z</option>
+                    <option value="name-desc">Tên: Z → A</option>
+                </select>
+            </div>
+
+            <!-- Stock Filter -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Trạng thái</h3>
+                <label class="stock-toggle">
+                    <input type="checkbox" id="hideOutOfStock">
+                    Ẩn sản phẩm hết hàng
+                </label>
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <section class="content">
+            <!-- Results Bar -->
+            <div class="results-bar">
+                <div class="results-count">
+                    Hiển thị <strong id="resultCount">0</strong> sản phẩm
+                </div>
+                <div id="activeFilters" class="active-filters"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="product-grid"></div>
+
+            <!-- No Results -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>Không tìm thấy sản phẩm</h3>
+                <p>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════ WISHLIST PANEL ═══════ -->
+    <div id="wishlistOverlay" class="wishlist-overlay"></div>
+    <div id="wishlistPanel" class="wishlist-panel">
+        <div class="wishlist-header">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="width:24px;height:24px;vertical-align:middle;margin-right:8px;opacity:0.8;">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73"></path>
+                </svg>
+                Đơn hàng của bạn
+            </h2>
+            <button id="wishlistClose" class="wishlist-close">✕</button>
+        </div>
+        <div id="wishlistBody" class="wishlist-body">
+            <div class="wishlist-empty">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73"></path>
+                    </svg>
+                </div>
+                <p>Chưa có sản phẩm nào.<br>Bấm <strong>"Thêm vào giỏ"</strong> ở mỗi sản phẩm để thêm vào đơn hàng.</p>
+            </div>
+        </div>
+        <div class="wishlist-footer">
+            <div class="wishlist-total">
+                <span>Tổng cộng:</span>
+                <span id="wishlistTotal" class="wishlist-total-price">￥0</span>
+            </div>
+            <button id="copyOrder" class="btn-copy-order">
+                📋 Sao chép nội dung đơn hàng
+            </button>
+            <button id="sendMessenger" class="btn-send-messenger">
+                💬 Gửi đơn hàng qua Messenger
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════ FLOATING CONTACTS ═══════ -->
+    <div class="floating-contacts">
+        <button id="floatingCart" class="float-btn cart" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 1.99-1.72l1.38-8.28H5.73"></path>
+            </svg>
+            <span class="wishlist-count hidden">0</span>
+        </button>
+        <a href="https://www.facebook.com/messages/e2ee/t/7428271773952791" target="_blank" rel="noopener"
+            class="float-btn messenger" aria-label="Messenger">
+            <span>💬</span>
+            <span class="float-btn-tooltip">Nhắn tin Messenger</span>
+        </a>
+    </div>
+
+    <!-- ═══════ BACK TO TOP ═══════ -->
+    <button id="backToTop" class="back-to-top" aria-label="Về đầu trang">↑</button>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <h3>Ẹt Ẹc Ẹt Ẹc</h3>
+                <p>
+                    Shop đặc sản Việt Nam tại Nhật Bản 🇻🇳🇯🇵<br>
+                    Giao hàng tận nơi trong Nhật Bản.<br>
+                    Chuyển khoản trước — Giao hàng sau.<br>
+                    Liên hệ qua Facebook Messenger để đặt hàng.
+                </p>
+            </div>
+            <div>
+                <h3>Hướng dẫn mua hàng</h3>
+                <ul class="footer-links">
+                    <li><a href="#">1. Chọn sản phẩm, bấm "Thêm"</a></li>
+                    <li><a href="#">2. Mở đơn hàng, kiểm tra</a></li>
+                    <li><a href="#">3. Gửi đơn qua Messenger</a></li>
+                    <li><a href="#">4. Chuyển khoản theo hướng dẫn</a></li>
+                    <li><a href="#">5. Nhận hàng tại nhà!</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Liên hệ</h3>
+                <ul class="footer-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=100016158314640" target="_blank">📘 Facebook
+                            Page</a></li>
+                    <li><a href="https://www.facebook.com/messages/e2ee/t/7428271773952791" target="_blank">💬
+                            Messenger</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Ẹt Ẹc Ẹt Ẹc — Đặc sản Việt Nam tại Nhật Bản
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
